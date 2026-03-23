@@ -1,0 +1,27 @@
+# ── Azure SDK ──────────────────────────────────────────────────────────────
+azure-storage-blob>=12.19.0          # Blob Storage client
+azure-identity>=1.15.0               # DefaultAzureCredential / ClientSecretCredential
+azure-mgmt-storage>=21.0.0           # (optional) storage management for SAS generation
+
+# ── Microsoft Graph / SharePoint ──────────────────────────────────────────
+msal>=1.26.0                         # Microsoft Authentication Library (token acquisition)
+requests>=2.31.0                     # HTTP calls to SharePoint REST & Migration API
+office365-rest-python-client>=2.5.0  # High-level SharePoint CSOM/REST wrapper
+
+# ── Data handling ─────────────────────────────────────────────────────────
+pandas>=2.1.0                        # Mapping table & report DataFrames
+lxml>=4.9.3                          # Fast XML builder for SPMT manifests
+python-dotenv>=1.0.0                 # .env file loader
+
+# ── Utilities ─────────────────────────────────────────────────────────────
+tqdm>=4.66.0                         # Progress bars in terminal
+colorlog>=6.7.0                      # Coloured log output
+tenacity>=8.2.3                      # Retry decorator for transient errors
+python-dateutil>=2.8.2               # Flexible date parsing
+humanize>=4.8.0                      # Human-readable sizes in reports
+jinja2>=3.1.2                        # HTML report templating
+
+# ── Testing ───────────────────────────────────────────────────────────────
+pytest>=7.4.0
+pytest-mock>=3.12.0
+responses>=0.24.1                    # Mock HTTP responses in tests

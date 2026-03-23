@@ -1,0 +1,46 @@
+source_prefix,target_prefix,action,merge_target,notes
+# ============================================================
+#  Folder Mapping Table — Blob Storage → SharePoint Online
+#  Rules are evaluated TOP-TO-BOTTOM; first match wins.
+#
+#  Columns:
+#    source_prefix  Blob virtual-folder path to match (no leading/trailing slash)
+#    target_prefix  Replacement folder path in SharePoint document library
+#    action         rename | merge | exclude | passthrough
+#    merge_target   Only for 'merge': the single destination folder
+#    notes          Free-text; ignored by the engine
+#
+#  Wildcard:  Use * in source_prefix for glob matching (fnmatch rules).
+#  Exact:     No slash suffix needed; engine matches exact + all children.
+# ============================================================
+
+# ── Renamed top-level departments ────────────────────────────────────────
+dept/finance,Finance/Corporate,rename,,Finance dept renamed and moved under Corporate
+dept/hr,People/HumanResources,rename,,HR rebranded to People & Culture
+dept/it,Technology/IT,rename,,IT moved under Technology division
+dept/legal,Legal/Compliance,rename,,Legal combined with Compliance
+dept/marketing,Commercial/Marketing,rename,,Marketing under new Commercial umbrella
+
+# ── Merged folders (multiple sources → one destination) ──────────────────
+dept/finance/archive,Finance/Corporate/Archive,merge,Finance/Corporate/Archive,All finance archive sub-folders merged
+dept/hr/archive,People/HumanResources/Archive,merge,People/HumanResources/Archive,HR archive folders merged
+dept/it/old-projects,Technology/IT/Legacy,merge,Technology/IT/Legacy,Old IT projects consolidated into Legacy
+dept/marketing/campaigns/2019,Commercial/Marketing/Archive/Pre2020,merge,Commercial/Marketing/Archive/Pre2020,Pre-2020 campaigns archived
+dept/marketing/campaigns/2020,Commercial/Marketing/Archive/Pre2020,merge,Commercial/Marketing/Archive/Pre2020,Pre-2020 campaigns archived
+
+# ── Excluded folders (do not migrate) ────────────────────────────────────
+dept/temp,,exclude,,Temporary scratch folder – do not migrate
+dept/staging,,exclude,,Internal staging area – not for SharePoint
+archive/deleted,,exclude,,Soft-deleted items – skip entirely
+*.tmp,,exclude,,Any folder ending in .tmp
+
+# ── Passthrough (keep structure, no rename needed) ────────────────────────
+shared/templates,shared/templates,passthrough,,Shared templates keep their path
+shared/policies,shared/policies,passthrough,,Policies keep their path
+projects,Projects,rename,,Capitalise top-level Projects folder
+
+# ── Catch-all wildcard renames ────────────────────────────────────────────
+# These run AFTER the specific rules above, so they only catch
+# anything not already matched.
+dept/*,Departments/Other,rename,,Any unmapped dept sub-folder lands in Departments/Other
+archive/*,Archive,rename,,Remaining archive content kept under top-level Archive
